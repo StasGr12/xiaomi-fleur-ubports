@@ -1,0 +1,38 @@
+#!/bin/sh
+
+# MediaTek Wi-Fi bring-up for urfkill.service.
+#
+# The legacy Upstart urfkill.override waited indefinitely for the Android
+# property service and /dev/wmtWifi.  Keep the same sequence, but bound every
+# wait so a broken Android container or missing driver cannot hang boot.
+
+PROP_SOCKET=/dev/socket/property_service
+GETPROP=/usr/bin/getprop
+WMT_WIFI=/dev/wmtWifi
+DAEMON=/usr/lib/aarch64-linux-gnu/urfkill/urfkilld
+
+# Wait up to 30 seconds for the Android property system and nvram_init=Ready.
+deadline=$(($(date +%s) + 30))
+while [ ! -e "$PROP_SOCKET" ] && [ "$(date +%s)" -lt "$deadline" ]; do
+    sleep 0.2
+done
+
+if [ -e "$PROP_SOCKET" ] && [ -x "$GETPROP" ]; then
+    while [ "$("$GETPROP" vendor.service.nvram_init 2>/dev/null)" != "Ready" ] && \
+            [ "$(date +%s)" -lt "$deadline" ]; do
+        sleep 0.2
+    done
+fi
+
+# Wait up to 10 more seconds for the WMT character device and enable client
+# mode.  Start urfkilld even if the device never appears.
+deadline=$(($(date +%s) + 10))
+while [ ! -e "$WMT_WIFI" ] && [ "$(date +%s)" -lt "$deadline" ]; do
+    sleep 0.2
+done
+
+if [ -e "$WMT_WIFI" ]; then
+    echo 1 > "$WMT_WIFI" 2>/dev/null || true
+fi
+
+exec "$DAEMON"

@@ -1,0 +1,12 @@
+phablet:x:32011:
+camera:x:1006:
+log:x:1007:
+wifi:x:1010:
+vpn:x:1016:
+usb:x:1018:
+mtp:x:1024:
+drmrpc:x:1026:
+nfc:x:1027:
+secure_element:x:1068:
+net_bt_admin:x:3001:
+uhid:x:3011:
