@@ -161,3 +161,6 @@ ACTION=="add", KERNEL=="MTK_SMI", OWNER="system", GROUP="android_media", MODE="0
 ACTION=="add", KERNEL=="mtk_dfrc", OWNER="system", GROUP="android_graphics", MODE="0660"
 # usip
 ACTION=="add", KERNEL=="usip", OWNER="system", GROUP="android_media", MODE="0660"
+
+# Flashlight fix
+ACTION=="add|change", SUBSYSTEM=="platform", KERNEL=="flashlights_ocp8132", RUN+="/bin/chmod 0666 /sys/devices/platform/flashlights_ocp8132/led_flash"

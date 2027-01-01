@@ -11,6 +11,7 @@ fleur:
     - InvertedLandscape
   DoubleTapToWake:
     - /sys/touchpanel/double_tap|1|0
+  FlashlightSysfsPath: "/sys/devices/platform/flashlights_ocp8132/led_flash"
 
 miel:
   PrettyName: Xiaomi Redmi Note 11S / POCO M4 Pro
