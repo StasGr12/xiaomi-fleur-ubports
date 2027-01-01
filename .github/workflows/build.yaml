@@ -19,7 +19,7 @@ jobs:
       - name: Install build tools/dependencies
         run: |
           sudo apt update
-          sudo apt install android-tools-mkbootimg bc binutils-aarch64-linux-gnu bison build-essential ca-certificates cpio curl device-tree-compiler fakeroot flex git kmod libssl-dev libtinfo5 python2 sudo unzip wget xz-utils zstd -y --no-install-recommends
+          sudo apt install android-tools-mkbootimg bc binutils-aarch64-linux-gnu bison build-essential ca-certificates cpio curl device-tree-compiler fakeroot flex git kmod libssl-dev libtinfo5 python2 sudo unzip wget xz-utils zstd android-sdk-libsparse-utils -y --no-install-recommends
           sudo ln -sf /usr/bin/python2 /usr/bin/python
 
       - name: Build device tarball
