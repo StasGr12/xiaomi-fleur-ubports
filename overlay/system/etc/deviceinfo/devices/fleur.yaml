@@ -1,5 +1,0 @@
-fleur:
-  DeviceType: phone
-  GridUnit: 18
-  PrimaryOrientation: Landscape
-  SupportedOrientations: Portrait, InvertedPortrait, Landscape, InvertedLandscape
